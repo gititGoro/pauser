@@ -7,3 +7,10 @@ remappings = [
 ]
 
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+
+# phase-2-staging compiles this source with these settings, so the repo's default build is not
+# the shipped build. Run tests under both: `forge test` and `FOUNDRY_PROFILE=staging forge test`.
+[profile.staging]
+optimizer = true
+optimizer_runs = 10000
+via_ir = true
